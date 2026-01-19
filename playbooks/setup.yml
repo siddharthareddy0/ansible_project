@@ -1,0 +1,14 @@
+- name: Infrastructure change via Jenkins (LOCALHOST)
+  hosts: servers
+  become: yes
+  tasks:
+    - name: Create audit directory
+      file:
+        path: /opt/infra-audit
+        state: directory
+        mode: '0755'
+
+    - name: Create audit file
+      copy:
+        content: "Infrastructure updated via Jenkins on {{ ansible_date_time.date }}"
+        dest: /opt/infra-audit/deployed.txt
